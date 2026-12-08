@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>คัดแยกขยะอัจฉริยะ</title>
+<meta name="claude:search" content="เว็บช่วยคัดแยกขยะแบบโต้ตอบ พิมพ์ชื่อสิ่งของเพื่อดูว่าควรทิ้งถังไหน มีคู่มือถังขยะสี่สีตามมาตรฐานไทยและเกมทายถังขยะ โทนสีเขียวและฟ้าสบายตา คล้ายแอปรณรงค์รีไซเคิลและคู่มือแยกขยะ">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#EEF7F3;--surface:#fff;--ink:#12343B;--muted:#53737A;--green:#2E8B6A;--blue:#2B7FA6;--line:#D3E6E2;--hero1:#CDEBDD;--hero2:#CFE6F2;
+--wet:#3FA66B;--rec:#E9B520;--gen:#3D7FC1;--haz:#D2574B;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F2428;--surface:#173238;--ink:#E3F3EF;--muted:#9BBDBF;--green:#5CC9A0;--blue:#6BB7DA;--line:#25474D;--hero1:#16413A;--hero2:#16394A}}
+:root[data-theme="dark"]{--bg:#0F2428;--surface:#173238;--ink:#E3F3EF;--muted:#9BBDBF;--green:#5CC9A0;--blue:#6BB7DA;--line:#25474D;--hero1:#16413A;--hero2:#16394A}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Sarabun',system-ui,sans-serif;line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:'Mitr','Sarabun',sans-serif;font-weight:500;line-height:1.3;margin:0}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header{background:linear-gradient(160deg,var(--hero1),var(--hero2));padding:48px 0 72px;border-radius:0 0 40px 40px}
+h1{font-size:clamp(30px,6vw,46px);margin-bottom:10px}
+header p{margin:0;color:var(--muted);max-width:34em}
+.finder{margin-top:-44px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 10px 30px rgba(30,90,100,.12)}
+label{font-weight:700;display:block;margin-bottom:8px}
+input{width:100%;font:inherit;padding:14px 18px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:5px 14px;border-radius:99px;cursor:pointer}
+.chip:hover{border-color:var(--green)}
+#result{margin-top:18px;border-radius:18px;padding:18px 20px;display:flex;gap:16px;align-items:center;background:var(--bg);border:2px dashed var(--line);min-height:96px;transition:background .3s,border-color .3s}
+#result .bin{flex:0 0 56px;height:64px;border-radius:10px 10px 14px 14px;background:var(--line);position:relative;transition:background .3s}
+#result .bin::before{content:"";position:absolute;left:-4px;right:-4px;top:-8px;height:10px;border-radius:6px;background:inherit;filter:brightness(.88)}
+#result.hit{border-style:solid}
+#result b{font-family:'Mitr',sans-serif;font-weight:500;font-size:19px}
+#result small{display:block;color:var(--muted)}
+section{padding:48px 0 0}
+h2{font-size:26px;margin-bottom:6px}
+.sub{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;border-top:6px solid var(--c)}
+.card h3{font-size:18px;margin-bottom:4px}
+.card p{margin:0;font-size:15px;color:var(--muted)}
+.card em{font-style:normal;display:block;margin-top:8px;font-size:15px}
+.game{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:24px;text-align:center}
+#item{font-family:'Mitr',sans-serif;font-size:30px;margin:6px 0 16px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:460px;margin:0 auto}
+.opts button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:14px 8px;color:#fff;cursor:pointer;background:var(--c)}
+.opts button[data-b=rec]{color:#2a2100}
+#fb{min-height:52px;margin-top:14px;color:var(--ink)}
+.score{color:var(--muted);font-size:15px}
+.pts{background:linear-gradient(135deg,var(--hero1),var(--hero2));border:1px solid var(--line);border-radius:24px;padding:22px}
+.pts .top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.pts small{color:var(--muted)}
+.big{font-family:'Mitr',sans-serif;font-size:38px;line-height:1.1;position:relative}
+.lv{font-family:'Mitr',sans-serif;font-size:18px;background:var(--surface);padding:6px 16px;border-radius:99px;border:1px solid var(--line)}
+.bar{height:12px;border-radius:99px;background:var(--surface);margin:14px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--green),var(--blue));transition:width .5s}
+.pts .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pts .chip{background:var(--surface)}
+.pts .chip:disabled{opacity:.55;cursor:default}
+#pop{position:absolute;left:100%;margin-left:10px;top:0;font-size:22px;color:var(--green);opacity:0;pointer-events:none}
+#pop.go{animation:up 1s ease-out}
+@keyframes up{0%{opacity:1;transform:translateY(8px)}100%{opacity:0;transform:translateY(-22px)}}
+footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>คัดแยกขยะอัจฉริยะ</h1>
+<p>พิมพ์ชื่อสิ่งของที่จะทิ้ง แล้วดูว่าควรลงถังสีไหน แยกให้ถูก ขยะก็กลับมาใช้ใหม่ได้มากขึ้น</p>
+</div></header>
+
+<main class="wrap">
+<div class="finder">
+<label for="q">สิ่งนี้ทิ้งถังไหน?</label>
+<input id="q" type="search" placeholder="เช่น ขวดน้ำ เปลือกกล้วย ถ่านไฟฉาย" autocomplete="off">
+<div class="chips" id="chips"></div>
+<div id="result" aria-live="polite"><div class="bin"></div><div><b>ลองพิมพ์ชื่อสิ่งของ</b><small>หรือแตะตัวอย่างด้านบน</small></div></div>
+</div>
+
+<section>
+<h2>ถังขยะสี่สี</h2>
+<p class="sub">ตามมาตรฐานการแยกขยะในประเทศไทย</p>
+<div class="grid" id="bins"></div>
+</section>
+
+<section>
+<div class="pts">
+<div class="top"><div><small>แต้มสะสมของฉัน</small><div class="big"><span id="pv">0</span> แต้ม<span id="pop"></span></div></div><div class="lv" id="lv"></div></div>
+<div class="bar"><i id="pb"></i></div>
+<small id="pn"></small>
+<div class="row"><button class="chip" id="daily">บันทึกว่าวันนี้ฉันแยกขยะแล้ว +5</button><button class="chip" id="rst">เริ่มใหม่</button></div>
+<small style="display:block;margin-top:10px">ตอบถูกในเกม +10 แต้ม ถูกติดกันครบ 3 ข้อรับโบนัส +20 แต้ม</small>
+</div>
+</section>
+
+<section>
+<h2>เกมทายถังขยะ</h2>
+<p class="sub">ฝึกแยกขยะให้แม่นใน 1 นาที</p>
+<div class="game">
+<div class="score">คะแนน <span id="sc">0</span> / <span id="tot">0</span> · ถูกติดกัน <span id="st">0</span></div>
+<div id="item">…</div>
+<div class="opts" id="opts"></div>
+<div id="fb" aria-live="polite"></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap">ข้อมูลเป็นแนวทางทั่วไป เกณฑ์การเก็บขยะอาจต่างกันตามท้องถิ่น ควรตรวจสอบกับเทศบาลของคุณ</div></footer>
+
+<script>
+const BINS={
+wet:{n:"ถังเขียว · ขยะเปียก",c:"#3FA66B",d:"เศษอาหาร เปลือกผลไม้ ใบไม้ ย่อยสลายได้",t:"ทำปุ๋ยหมักได้"},
+rec:{n:"ถังเหลือง · รีไซเคิล",c:"#E9B520",d:"ขวด กระดาษ กระป๋อง พลาสติกสะอาด",t:"ล้างและทำให้แห้งก่อนทิ้ง"},
+gen:{n:"ถังฟ้า · ขยะทั่วไป",c:"#3D7FC1",d:"ถุงขนม โฟม ซองเปื้อน ที่รีไซเคิลไม่ได้",t:"ลดการใช้ตั้งแต่ต้นทาง"},
+haz:{n:"ถังแดง · ขยะอันตราย",c:"#D2574B",d:"แบตเตอรี่ หลอดไฟ กระป๋องสเปรย์ ยา",t:"แยกใส่ถุงและส่งจุดรับพิเศษ"}};
+const ITEMS=[
+["ขวดน้ำพลาสติก","rec","เทน้ำให้หมด บีบให้แบน แยกฝาและฉลากถ้าทำได้"],
+["ขวดแก้ว","rec","ล้างให้สะอาด ระวังแตก ห่อด้วยกระดาษถ้าแตกแล้ว"],
+["กระป๋องน้ำอัดลม","rec","กระป๋องอะลูมิเนียมขายได้ ล้างและบีบให้แบน"],
+["กระดาษ","rec","กระดาษสะอาดและแห้ง ไม่เปื้อนอาหาร"],
+["กล่องกระดาษลัง","rec","พับให้แบน ดึงเทปกาวออกถ้าทำได้"],
+["หนังสือพิมพ์","rec","มัดรวมกัน เก็บให้แห้ง"],
+["กล่องนม","rec","ล้างและพับแบน"],
+["ถุงพลาสติกสะอาด","rec","ล้างให้สะอาดและตากแห้ง หลายจุดรับแยกต่างหาก"],
+["เศษอาหาร","wet","เทน้ำแกงออก ใช้ทำปุ๋ยหมักได้"],
+["เปลือกกล้วย","wet","ย่อยสลายเร็ว เหมาะทำปุ๋ย"],
+["เปลือกผลไม้","wet","ย่อยสลายได้ ทำปุ๋ยหมักได้"],
+["เปลือกไข่","wet","บดแล้วโรยโคนต้นไม้ได้"],
+["ก้างปลา","wet","ย่อยสลายได้ แต่ควรห่อให้ไม่ส่งกลิ่น"],
+["กากกาแฟ","wet","ใช้ดูดกลิ่นหรือทำปุ๋ยได้"],
+["ใบไม้","wet","รวมกองหมักเป็นปุ๋ยได้"],
+["ถุงขนม","gen","พลาสติกเคลือบฟอยล์ รีไซเคิลยาก"],
+["โฟมใส่อาหาร","gen","รีไซเคิลยาก ควรหลีกเลี่ยงการใช้"],
+["หลอดดูด","gen","ชิ้นเล็กเกินจะคัดแยก ลองเปลี่ยนเป็นหลอดใช้ซ้ำ"],
+["ทิชชู่","gen","เส้นใยสั้น รีไซเคิลไม่ได้"],
+["ซองบะหมี่กึ่งสำเร็จรูป","gen","พลาสติกหลายชั้น รีไซเคิลยาก"],
+["กระดาษเปื้อนอาหาร","gen","ไขมันทำให้รีไซเคิลไม่ได้"],
+["ผ้าอ้อม","gen","ห่อมิดชิดก่อนทิ้ง"],
+["หน้ากากอนามัย","gen","ตัดสายคล้องหูก่อนทิ้ง ใส่ถุงปิดปาก"],
+["ถ่านไฟฉาย","haz","ห้ามทิ้งรวมกับขยะอื่น ส่งจุดรับขยะอันตราย"],
+["แบตเตอรี่มือถือ","haz","อาจลุกไหม้ได้ ส่งร้านหรือจุดรับแบตเตอรี่"],
+["หลอดไฟ","haz","หลอดนีออนมีสารปรอท ห้ามทุบ"],
+["กระป๋องสเปรย์","haz","อาจระเบิดได้ ห้ามเผาหรือเจาะ"],
+["ยาหมดอายุ","haz","นำไปทิ้งที่จุดรับยาของร้านยาหรือโรงพยาบาล"],
+["กระป๋องสี","haz","สารเคมีอันตราย ส่งจุดรับพิเศษ"],
+["สายชาร์จ","haz","ขยะอิเล็กทรอนิกส์ ส่งจุดรับขยะอิเล็กทรอนิกส์"],
+["ปรอทวัดไข้","haz","มีสารปรอท ห่อให้มิดชิดและส่งจุดรับ"]
+];
+const $=id=>document.getElementById(id);
+function show(it){const r=$('result');
+ if(!it){r.className='';r.style.borderColor='';r.innerHTML='<div class="bin"></div><div><b>ยังไม่พบสิ่งนี้</b><small>ลองใช้คำสั้นๆ เช่น "ขวด" หรือ "กระดาษ" ถ้าไม่แน่ใจให้ทิ้งถังฟ้า</small></div>';return}
+ const b=BINS[it[1]];r.className='hit';r.style.borderColor=b.c;
+ r.innerHTML='<div class="bin" style="background:'+b.c+'"></div><div><b>'+it[0]+' → '+b.n+'</b><small>'+it[2]+'</small></div>'}
+function find(v){v=v.trim();if(!v)return null;
+ return ITEMS.find(i=>i[0]===v)||ITEMS.find(i=>i[0].includes(v)||v.includes(i[0]))}
+$('q').addEventListener('input',e=>{const v=e.target.value.trim();
+ if(!v){$('result').className='';$('result').style.borderColor='';$('result').innerHTML='<div class="bin"></div><div><b>ลองพิมพ์ชื่อสิ่งของ</b><small>หรือแตะตัวอย่างด้านบน</small></div>';return}
+ show(find(v))});
+["ขวดน้ำพลาสติก","เปลือกกล้วย","ถ่านไฟฉาย","ถุงขนม","กล่องกระดาษลัง","หลอดไฟ"].forEach(n=>{
+ const c=document.createElement('button');c.className='chip';c.textContent=n;
+ c.onclick=()=>{$('q').value=n;show(find(n))};$('chips').appendChild(c)});
+Object.values(BINS).forEach(b=>{const d=document.createElement('div');d.className='card';d.style.setProperty('--c',b.c);
+ d.innerHTML='<h3>'+b.n+'</h3><p>'+b.d+'</p><em>'+b.t+'</em>';$('bins').appendChild(d)});
+let sc=0,tot=0,st=0,cur=null,locked=false;
+Object.keys(BINS).forEach(k=>{const b=document.createElement('button');b.dataset.b=k;b.style.setProperty('--c',BINS[k].c);
+ b.textContent=BINS[k].n.split(' · ')[0];b.onclick=()=>answer(k);$('opts').appendChild(b)});
+function next(){cur=ITEMS[Math.floor(Math.random()*ITEMS.length)];$('item').textContent=cur[0];$('fb').textContent='';locked=false}
+function answer(k){if(locked)return;locked=true;tot++;
+ if(k===cur[1]){sc++;st++;const bonus=st%3===0?20:0;addPts(10+bonus);$('fb').innerHTML='<b>ถูกต้อง! +'+(10+bonus)+' แต้ม'+(bonus?' (โบนัสถูกติดกัน)':'')+'</b> '+cur[2]}
+ else{st=0;$('fb').innerHTML='<b>ยังไม่ใช่</b> ควรทิ้ง'+BINS[cur[1]].n+' · '+cur[2]}
+ $('sc').textContent=sc;$('tot').textContent=tot;$('st').textContent=st;setTimeout(next,2200)}
+const LV=[[0,'เมล็ดพันธุ์'],[50,'ต้นกล้า'],[150,'ต้นไม้เล็ก'],[300,'ต้นไม้ใหญ่'],[500,'ผืนป่า']];
+const KEY='waste-pts-v1';
+let P={p:0,d:''};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s.p==='number')P=s}catch(e){}
+function savePts(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+function today(){return new Date().toDateString()}
+function renderPts(){let i=0;LV.forEach((l,k)=>{if(P.p>=l[0])i=k});
+ $('pv').firstChild?0:0;$('pv').textContent=P.p;$('lv').textContent='ระดับ: '+LV[i][1];
+ const nx=LV[i+1];
+ if(nx){$('pb').style.width=((P.p-LV[i][0])/(nx[0]-LV[i][0])*100)+'%';$('pn').textContent='อีก '+(nx[0]-P.p)+' แต้มจะเป็น'+nx[1]}
+ else{$('pb').style.width='100%';$('pn').textContent='คุณเป็นผืนป่าแล้ว ขอบคุณที่ช่วยโลก'}
+ const done=P.d===today();$('daily').disabled=done;$('daily').textContent=done?'วันนี้บันทึกแล้ว พรุ่งนี้มาใหม่นะ':'บันทึกว่าวันนี้ฉันแยกขยะแล้ว +5'}
+function addPts(n){P.p+=n;savePts();renderPts();const o=$('pop');o.textContent='+'+n;o.classList.remove('go');void o.offsetWidth;o.classList.add('go')}
+$('daily').onclick=()=>{if(P.d===today())return;P.d=today();addPts(5)};
+let armed=false;
+$('rst').onclick=()=>{if(!armed){armed=true;$('rst').textContent='กดอีกครั้งเพื่อยืนยัน';setTimeout(()=>{armed=false;$('rst').textContent='เริ่มใหม่'},3000);return}
+ armed=false;P={p:0,d:''};savePts();renderPts();$('rst').textContent='เริ่มใหม่'};
+renderPts();
+next();
+</script>
+</body>
+</html>
